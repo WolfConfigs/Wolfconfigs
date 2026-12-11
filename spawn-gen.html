@@ -2,188 +2,219 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>ET Spawn Generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ET Complete Spawn Generator</title>
 <style>
-body{background:#2f2f2f;color:#fff;font-family:Arial;margin:auto;max-width:900px;padding:20px}
-h1{color:#f4c542;text-align:center}
-select,input,textarea,button{
-width:100%;padding:8px;margin:4px 0;
-background:#444;color:#fff;border:1px solid #666
+body{
+    background:#2b2b2b;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
 }
-button{cursor:pointer}
-textarea{height:220px;font-family:Consolas}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h1{
+    text-align:center;
+    color:#f0c040;
+}
+select,button,textarea,input{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+    background:#444;
+    color:#fff;
+    border:1px solid #666;
+}
+button{
+    cursor:pointer;
+}
+button:hover{
+    background:#666;
+}
+textarea{
+    height:500px;
+    font-family:Consolas,monospace;
+}
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
 </style>
 </head>
 <body>
 
-<h1>ET Spawn Generator</h1>
+<h1>Enemy Territory Complete Spawn Generator</h1>
 
-<div class="row">
+<div class="grid">
 <div>
 <label>Mod</label>
 <select id="mod">
-<option>ETLegacy</option>
-<option>N!tmod</option>
+<option value="etlegacy">ETLegacy</option>
+<option value="etpro">ETPro</option>
+<option value="nitmod">N!tmod</option>
+<option value="jaymod">Jaymod</option>
+<option value="silent">silEnT</option>
 </select>
 </div>
 
 <div>
-<label>Team</label>
-<select id="team">
-<option>Axis</option>
-<option>Allies</option>
-</select>
-</div>
-</div>
-
-<div class="row">
-<div>
-<label>Klasse</label>
-<select id="cls"></select>
-</div>
-
-<div>
-<label>Waffe</label>
-<select id="weapon"></select>
-</div>
-</div>
-
-<label>Ausgabe</label>
-<select id="output">
-<option>echo</option>
-<option>say_team</option>
-<option>echo + say_team</option>
-</select>
-
 <label>Farbcode</label>
 <input id="color" value="^2">
+</div>
+</div>
 
-<label>Spawntext</label>
-<input id="text">
+<div class="grid">
+<button onclick="generateAll()">Generate Complete Spawn Pack</button>
+<button onclick="copyCfg()">Copy CFG</button>
+</div>
 
-<button onclick="generate()">Generieren</button>
-<button onclick="copyCfg()">Kopieren</button>
-<button onclick="downloadCfg()">CFG Download</button>
+<button onclick="downloadCfg()">Download CFG</button>
 
-<textarea id="cfg"></textarea>
+<textarea id="output"></textarea>
 
 <script>
 
-const data={
-Soldier:["MG42","Panzerfaust","Flamethrower","Mortar"],
-Engineer:["MP40","Kar98"],
-Medic:["MP40"],
+const axis = {
+"Soldier":["MG42","Panzerfaust","Flamethrower","Mortar"],
+"Engineer":["MP40","Kar98"],
+"Medic":["MP40"],
 "Field Ops":["MP40"],
 "Covert Ops":["Sten","K43","FG42"]
 };
 
-const allies={
-Soldier:["MG42","Panzerfaust","Flamethrower","Mortar"],
-Engineer:["Thompson","M1 Garand"],
-Medic:["Thompson"],
+const allies = {
+"Soldier":["MG42","Panzerfaust","Flamethrower","Mortar"],
+"Engineer":["Thompson","M1 Garand"],
+"Medic":["Thompson"],
 "Field Ops":["Thompson"],
 "Covert Ops":["Sten","M1 Garand","FG42"]
 };
 
-const cls=document.getElementById('cls');
-const weapon=document.getElementById('weapon');
-
-Object.keys(data).forEach(c=>{
-let o=document.createElement('option');
-o.text=c;
-cls.add(o);
-});
-
-function loadWeapons(){
-weapon.innerHTML='';
-let team=document.getElementById('team').value;
-let c=cls.value;
-let list=(team==="Axis")?data[c]:allies[c];
-
-list.forEach(w=>{
-let o=document.createElement('option');
-o.text=w;
-weapon.add(o);
-});
-
-document.getElementById('text').value=
-`Spawn as ${team} ${c} @ ${list[0]}`;
+function safe(str){
+    return str.toLowerCase()
+              .replace(/ /g,"_")
+              .replace(/[^a-z0-9_]/g,"");
 }
 
-function generate(){
+function generateCommand(text,mode){
 
-let mod=document.getElementById('mod').value;
-let team=document.getElementById('team').value;
-let c=cls.value;
-let w=weapon.value;
-let color=document.getElementById('color').value;
-let txt=document.getElementById('text').value;
-let out=document.getElementById('output').value;
+    if(mode==="nitmod"){
+        return `say_team "${text}"`;
+    }
 
-let cfg="";
-
-// Teamcode
-let teamCode=team==="Axis"?"b":"r";
-
-// Klassencode
-let classMap={
-"Soldier":"s 4",
-"Engineer":"e 1",
-"Medic":"m 1",
-"Field Ops":"f 1",
-"Covert Ops":"c 1"
-};
-
-cfg+=`bind F4 "team ${teamCode}"\n`;
-cfg+=`bind F5 "class ${classMap[c]}"\n\n`;
-
-if(out==="echo")
-cfg+=`echo "${color}${txt}"`;
-
-if(out==="say_team")
-cfg+=`say_team "${color}${txt}"`;
-
-if(out==="echo + say_team")
-cfg+=`say_team "${color}${txt}"\necho "${color}${txt}"`;
-
-if(mod==="N!tmod"){
-cfg=`set spawnmsg "\n${cfg}\n"\n\nbind KP_END "vstr spawnmsg"`;
+    return `say_team "${text}"`;
 }
 
-document.getElementById('cfg').value=cfg;
+function buildTeam(teamName,data,prefix,color,mode){
+
+    let out = "";
+
+    out += "// ======================\n";
+    out += "// " + teamName.toUpperCase() + "\n";
+    out += "// ======================\n\n";
+
+    Object.keys(data).forEach(cls=>{
+
+        data[cls].forEach(wpn=>{
+
+            const varName =
+                prefix + "_" +
+                safe(cls) + "_" +
+                safe(wpn);
+
+            const text =
+                `${color}Spawn as ${teamName} ${cls} @ ${wpn}`;
+
+            const cmd =
+                generateCommand(text,mode);
+
+            out += `set ${varName} "${cmd}"\n`;
+
+        });
+
+        out += "\n";
+
+    });
+
+    return out;
+}
+
+function generateAll(){
+
+    const mod =
+        document.getElementById("mod").value;
+
+    const color =
+        document.getElementById("color").value;
+
+    let cfg = "";
+
+    cfg += "// =============================\n";
+    cfg += "// Enemy Territory Spawn Pack\n";
+    cfg += "// Generated by WolfConfigs\n";
+    cfg += "// =============================\n\n";
+
+    cfg += buildTeam(
+        "Axis",
+        axis,
+        "ax",
+        color,
+        mod
+    );
+
+    cfg += "\n";
+
+    cfg += buildTeam(
+        "Allies",
+        allies,
+        "al",
+        color,
+        mod
+    );
+
+    cfg += "\n";
+    cfg += "// Example Binds\n\n";
+    cfg += 'bind KP_END "vstr ax_medic_mp40"\n';
+    cfg += 'bind KP_DOWNARROW "vstr ax_engineer_mp40"\n';
+    cfg += 'bind KP_PGDN "vstr ax_soldier_panzerfaust"\n';
+    cfg += 'bind KP_LEFTARROW "vstr al_medic_thompson"\n';
+    cfg += 'bind KP_5 "vstr al_engineer_thompson"\n';
+    cfg += 'bind KP_RIGHTARROW "vstr al_soldier_panzerfaust"\n';
+
+    document.getElementById("output").value = cfg;
 }
 
 function copyCfg(){
-navigator.clipboard.writeText(
-document.getElementById('cfg').value
-);
-alert("Kopiert");
+
+    navigator.clipboard.writeText(
+        document.getElementById("output").value
+    );
+
+    alert("CFG copied");
 }
 
 function downloadCfg(){
 
-let blob=new Blob(
-[document.getElementById('cfg').value],
-{type:'text/plain'}
-);
+    const txt =
+        document.getElementById("output").value;
 
-let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='spawn.cfg';
-a.click();
+    const blob =
+        new Blob([txt],{type:"text/plain"});
+
+    const a =
+        document.createElement("a");
+
+    a.href =
+        URL.createObjectURL(blob);
+
+    a.download =
+        "et_spawn_pack.cfg";
+
+    a.click();
 }
 
-document.getElementById('team').onchange=loadWeapons;
-cls.onchange=loadWeapons;
-
-weapon.onchange=()=>{
-document.getElementById('text').value=
-`Spawn as ${document.getElementById('team').value} ${cls.value} @ ${weapon.value}`;
-};
-
-loadWeapons();
-generate();
+generateAll();
 
 </script>
 
