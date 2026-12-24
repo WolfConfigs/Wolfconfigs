@@ -3,29 +3,54 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wolf Configs: Config archive, tools, and community for Enemy Territory, ET:Legacy, and RTCW.">
-  <title>Home | Wolf Configs</title>
+  <meta name="description" content="WolfConfigs by b00n: Wolfenstein config archive, ET:Legacy generator, scripts and community.">
+  <meta name="theme-color" content="#101820">
+  <title>WolfConfigs by b00n | Wolfenstein Config Archive</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* Flag Counter: matches WolfConfigs navy and mint theme */
-    .flag-counter-section { text-align: center; padding-top: 0; padding-bottom: 32px; }
-    .flag-counter-section .counter-container { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; padding: 14px 18px; border: 1px solid #2b3b4d; border-radius: 12px; background: #141f2d; }
-    .flag-counter-section .counter-container a { display: block; line-height: 0; }
-    .flag-counter-section img { display: block; max-width: 100%; height: auto; border: 0; }
+    :root{--mint:#79efbd;--silver:#e0e7e9;--dark:#101820;--panel:#17232d}
+    body{background:var(--dark);color:#e6edef}
+    .top{background:#101820ed;border-bottom:1px solid #34514e}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;font-size:1.1rem;font-weight:900;letter-spacing:.04em;color:var(--silver)!important}
+    .brand span{color:var(--mint)}
+    .brand-mark{width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--mint);border-radius:50%;font-size:22px;box-shadow:0 0 15px #79efbd25}
+    .brand-label{display:flex;flex-direction:column;line-height:1.15}
+    .brand-label small{font-size:.65rem;color:var(--mint);letter-spacing:.17em;margin-top:4px}
+    .hero{background:radial-gradient(ellipse at 50% 20%,#23433f 0%,#16262b 45%,#101820 100%);border-bottom:1px solid #34514e}
+    .hero .wrap{text-align:center}
+    .hero-brand{max-width:760px;margin:0 auto 28px;padding:26px 18px 22px;border:1px solid #4b7068;border-radius:20px;background:linear-gradient(145deg,#1c2c32,#0d151c);box-shadow:0 16px 50px #0005,0 0 35px #79efbd12}
+    .hero-wolf{font-size:clamp(42px,7vw,78px);line-height:1.1;margin-bottom:12px}
+    .hero-logo{font-weight:950;font-size:clamp(30px,6.5vw,68px);letter-spacing:-.05em;line-height:1.1;color:var(--silver);overflow-wrap:anywhere}
+    .hero-logo span{color:var(--mint)}
+    .hero-by{color:var(--mint);font-size:clamp(15px,2.5vw,23px);font-weight:800;letter-spacing:.22em;margin-top:12px}
+    .hero .eyebrow{color:var(--mint)}
+    .hero .lead{max-width:720px;margin-left:auto;margin-right:auto}
+    .hero .actions{justify-content:center}
+    .hero .btn:not(.alt){background:var(--mint);color:#101820}
+    .section h2{color:var(--silver)}
+    .card{background:var(--panel);border:1px solid #344c4c}
+    .card a{color:var(--mint)}
+    .flag-counter-section{text-align:center;padding-top:0;padding-bottom:32px}
+    .flag-counter-section .counter-container{display:inline-flex;max-width:100%;align-items:center;justify-content:center;padding:14px 18px;border:1px solid #2b3b4d;border-radius:12px;background:#141f2d}
+    .flag-counter-section .counter-container a{display:block;line-height:0}
+    .flag-counter-section img{display:block;max-width:100%;height:auto;border:0}
+    .footer{text-align:center}
+    .footer strong{color:var(--mint)}
+    @media(max-width:640px){.hero-brand{padding:22px 12px}.brand{font-size:.95rem}.brand-mark{width:32px;height:32px}.hero-by{letter-spacing:.12em}}
   </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBCCEP7TWW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DBCCEP7TWW');
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DBCCEP7TWW"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-DBCCEP7TWW');
+  </script>
 </head>
 <body>
 <header class="top">
   <nav class="wrap nav" aria-label="Main navigation">
-    <a class="brand" href="index.html">🐺 WOLF <span>CONFIGS</span></a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🐺</span><span class="brand-label">WOLF<span>CONFIGS</span><small>BY b00n</small></span></a>
     <div class="links">
       <a href="index.html">Home</a>
       <a href="configs.html">Configs</a>
@@ -38,9 +63,14 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">The Wolfenstein Config Archive</div>
+      <div class="hero-brand" aria-label="WolfConfigs by b00n">
+        <div class="hero-wolf" aria-hidden="true">🐺</div>
+        <div class="hero-logo">Wolf<span>Configs</span></div>
+        <div class="hero-by">BY b00n</div>
+      </div>
+      <div class="eyebrow">THE WOLFENSTEIN CONFIG ARCHIVE</div>
       <h1>Your Game.<br>Your Config.</h1>
-      <p class="lead">Explore player configs, scripts, and tools for Enemy Territory, ET:Legacy, and Return to Castle Wolfenstein.</p>
+      <p class="lead">Explore player configs, scripts, and tools for Enemy Territory, ET:Legacy, and Return to Castle Wolfenstein. Built for the community, by b00n.</p>
       <div class="actions">
         <a class="btn" href="configs.html">Browse Configs</a>
         <a class="btn alt" href="generator.html">Create a Config</a>
@@ -48,31 +78,14 @@
     </div>
   </section>
   <section class="section wrap">
-    <h2>Explore Wolf Configs</h2>
+    <h2>Explore WolfConfigs</h2>
     <div class="grid">
-      <article class="card">
-        <h3>🎯 Config Archive</h3>
-        <p>Search, filter, and preview player configs as text files.</p>
-        <a href="configs.html">Browse Archive →</a>
-      </article>
-      <article class="card">
-        <h3>⚙️ Config Generator</h3>
-        <p>Create a personalized starter config for ET:Legacy.</p>
-        <a href="generator.html">Open Generator →</a>
-      </article>
-      <article class="card">
-        <h3>🧰 Downloads</h3>
-        <p>Scripts, server browsers, and other resources.</p>
-        <a href="downloads.html">Downloads →</a>
-      </article>
-      <article class="card">
-        <h3>🐺 Community</h3>
-        <p>Connect and play together without clan obligations.</p>
-        <a href="community.html">Community →</a>
-      </article>
+      <article class="card"><h3>🎯 Config Archive</h3><p>Search, filter, and preview player configs as text files.</p><a href="configs.html">Browse Archive →</a></article>
+      <article class="card"><h3>⚙️ Config Generator</h3><p>Create a personalized starter config for ET:Legacy.</p><a href="generator.html">Open Generator →</a></article>
+      <article class="card"><h3>🧰 Downloads</h3><p>Scripts, server browsers, and other resources.</p><a href="downloads.html">Downloads →</a></article>
+      <article class="card"><h3>🐺 Community</h3><p>Connect and play together without clan obligations.</p><a href="community.html">Community →</a></article>
     </div>
   </section>
-  <!-- Flag Counter: placed below the main cards and above the footer. -->
   <section class="section wrap flag-counter-section" aria-label="Visitor counter">
     <div class="counter-container">
       <a href="https://info.flagcounter.com/v17t" target="_blank" rel="noopener noreferrer" aria-label="Open visitor statistics from Flag Counter">
@@ -82,7 +95,7 @@
   </section>
 </main>
 <footer class="footer">
-  <div class="wrap">Wolf Configs · Community archive for RTCW and Enemy Territory · <a href="https://github.com/WolfConfigs">GitHub</a><br>
+  <div class="wrap"><strong>WolfConfigs by b00n</strong> · Community archive for RTCW and Enemy Territory · <a href="https://github.com/WolfConfigs">GitHub</a><br>
     <span class="small">Unofficial fan project. Game titles and trademarks belong to their respective owners.</span>
   </div>
 </footer>
