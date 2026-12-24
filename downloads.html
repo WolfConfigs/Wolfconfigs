@@ -1,11 +1,51 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Wolf Configs: Config archive, tools, and community for Enemy Territory, ET:Legacy, and RTCW." name="description"/><title>Downloads | WolfConfigs by b00n</title><link href="css/style.css" rel="stylesheet"/><style>#results .card[hidden]{display:none!important}#count{margin:12px 0 20px;color:#a7d8ca}.toolbar input:focus,.toolbar select:focus{outline:2px solid #79efbd;outline-offset:2px}</style></head><body><header class="top"><nav aria-label="Main navigation" class="wrap nav"><a class="brand" href="index.html">🐺 WOLF <span>CONFIGS</span> <small style="color:#79efbd">by b00n</small></a><div class="links"><a href="index.html">Home</a><a href="configs.html">Configs</a><a href="generator.html">Generator</a><a href="downloads.html">Downloads</a><a href="community.html">Community</a></div></nav></header><main class="section wrap"><h1>Downloads &amp; Tools</h1><p class="muted">Search ET scripts, RTCW scripts, server browsers, and tools.</p><div aria-label="Search downloads" class="toolbar" role="search"><input aria-label="Search downloads" id="search" placeholder="Search downloads or tools" type="search"/><select aria-label="Filter by game" id="game"><option value="">All Categories</option><option value="ET Scripts">ET Scripts</option><option value="RTCW Scripts">RTCW Scripts</option><option value="Server Browsers">Server Browsers</option><option value="Tools">Tools</option></select></div><p aria-live="polite" id="count">Showing 4 downloads.</p><div class="grid" id="results"><article class="card" data-game="ET Scripts"><h3>ET Scripts</h3><p>Scripts for ET / ET:Legacy</p><a href="https://github.com/WolfConfigs/ScriptsET">View Repository →</a></article><article class="card" data-game="RTCW Scripts"><h3>RTCW Scripts</h3><p>Scripts for RTCW</p><a href="https://github.com/WolfConfigs/ScriptsRTCW">View Repository →</a></article><article class="card" data-game="Server Browsers"><h3>Server Browsers</h3><p>Browsers for ET and RTCW</p><a href="https://github.com/WolfConfigs?tab=repositories&amp;q=Server">View Repository →</a></article><article class="card" data-game="Tools"><h3>Tools</h3><p>Additional tools</p><a href="https://github.com/WolfConfigs/Tools">View Repository →</a></article></div></main><footer class="footer"><div class="wrap">Wolf Configs · Community archive for RTCW and Enemy Territory · <a href="https://github.com/WolfConfigs">GitHub</a><br/><span class="small">Unofficial fan project. Game titles and trademarks belong to their respective owners.</span></div></footer><script>(()=>{const search=document.getElementById('search'),game=document.getElementById('game'),cards=[...document.querySelectorAll('#results .card')],count=document.getElementById('count');function update(){const q=search.value.trim().toLocaleLowerCase(),g=game.value;let shown=0;for(const card of cards){const match=card.textContent.toLocaleLowerCase().includes(q)&&(!g||card.dataset.game===g);card.hidden=!match;if(match)shown++;}count.textContent=shown?`Showing ${shown} of ${cards.length} downloads.`:'No downloads match your search.';}search.addEventListener('input',update);game.addEventListener('change',update);update();})();</script></body><!-- Google tag (gtag.js) -->
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Wolf Configs: Config archive, tools, and community for Enemy Territory, ET:Legacy, and RTCW." name="description"/><title>Downloads | WolfConfigs by b00n</title><link href="css/style.css" rel="stylesheet"/><style>#results .card[hidden]{display:none!important}#count{margin:12px 0 20px;color:#a7d8ca}.toolbar input:focus,.toolbar select:focus{outline:2px solid #79efbd;outline-offset:2px}</style></head><body><header class="top"><nav aria-label="Main navigation" class="wrap nav"><a class="brand" href="index.html">🐺 WOLF <span>CONFIGS</span> <small style="color:#79efbd">by b00n</small></a><div class="links"><a href="index.html">Home</a><a href="configs.html">Configs</a><a href="generator.html">Generator</a><a href="downloads.html">Downloads</a><a href="community.html">Community</a></div></nav></header><main class="section wrap"><h1>Downloads &amp; Tools</h1><p class="muted">Search and download files from ET Scripts, RTCW Scripts, Server Browsers, and Tools repositories.</p><div aria-label="Search downloads" class="toolbar" role="search"><input aria-label="Search downloads" id="search" placeholder="Search file name or folder" type="search"/><select aria-label="Filter by game" id="game"><option value="">All Categories</option><option value="ET Scripts">ET Scripts</option><option value="RTCW Scripts">RTCW Scripts</option><option value="Server Browsers">Server Browsers</option><option value="Tools">Tools</option></select></div><p aria-live="polite" id="count">Loading files from GitHub...</p><div class="grid" id="results"></div></main><footer class="footer"><div class="wrap">Wolf Configs · Community archive for RTCW and Enemy Territory · <a href="https://github.com/WolfConfigs">GitHub</a><br/><span class="small">Unofficial fan project. Game titles and trademarks belong to their respective owners.</span></div></footer><script>(()=>{
+const sources=[['ScriptsET','ET Scripts'],['ScriptsRTCW','RTCW Scripts'],['Server-Browsers','Server Browsers'],['Tools','Tools']];
+const input=document.getElementById('search'),select=document.getElementById('game'),results=document.getElementById('results'),count=document.getElementById('count');
+const pageSize=36;let files=[],visible=pageSize,errors=[];
+const more=document.createElement('button');more.type='button';more.className='btn alt';more.textContent='Load more';more.style.marginTop='20px';more.hidden=true;results.after(more);
+const encodePath=path=>path.split('/').map(encodeURIComponent).join('/');
+async function loadRepo(repo,category){
+  const response=await fetch('https://api.github.com/repos/WolfConfigs/'+repo,{headers:{Accept:'application/vnd.github+json'}});
+  if(!response.ok)throw Error(repo+': GitHub API HTTP '+response.status);
+  const meta=await response.json();
+  const treeResponse=await fetch('https://api.github.com/repos/WolfConfigs/'+repo+'/git/trees/'+encodeURIComponent(meta.default_branch)+'?recursive=1',{headers:{Accept:'application/vnd.github+json'}});
+  if(!treeResponse.ok)throw Error(repo+': file list HTTP '+treeResponse.status);
+  const data=await treeResponse.json();
+  if(data.truncated)errors.push(repo+': GitHub returned a truncated file list.');
+  return (data.tree||[]).filter(item=>item.type==='blob'&&!/(^|\/)(README[^/]*|LICENSE[^/]*|\.gitignore)$/i.test(item.path)).map(item=>({name:item.path.split('/').pop(),path:item.path,repo,category,size:item.size||0,url:'https://github.com/WolfConfigs/'+repo+'/raw/HEAD/'+encodePath(item.path),view:'https://github.com/WolfConfigs/'+repo+'/blob/HEAD/'+encodePath(item.path)}));
+}
+function render(){
+  const query=input.value.trim().toLocaleLowerCase(),category=select.value;
+  const matches=files.filter(file=>(!category||file.category===category)&&(file.path+' '+file.category).toLocaleLowerCase().includes(query));
+  results.replaceChildren();
+  for(const file of matches.slice(0,visible)){
+    const card=document.createElement('article');card.className='card';
+    const title=document.createElement('h3');title.textContent=file.name;
+    const desc=document.createElement('p');desc.textContent=file.category+' · '+file.path;
+    const link=document.createElement('a');link.href=file.url;link.textContent='Download →';link.setAttribute('download','');
+    const view=document.createElement('a');view.href=file.view;view.textContent='View on GitHub ↗';view.target='_blank';view.rel='noopener noreferrer';view.style.marginLeft='12px';
+    card.append(title,desc,link,view);results.append(card);
+  }
+  more.hidden=matches.length<=visible;
+  count.textContent=matches.length+' files found'+(errors.length?' · Some repositories could not be loaded.':'')+'.';
+}
+input.addEventListener('input',()=>{visible=pageSize;render()});
+select.addEventListener('change',()=>{visible=pageSize;render()});
+more.addEventListener('click',()=>{visible+=pageSize;render()});
+Promise.allSettled(sources.map(([repo,category])=>loadRepo(repo,category))).then(outcomes=>{
+  outcomes.forEach((outcome,index)=>{if(outcome.status==='fulfilled')files.push(...outcome.value);else errors.push(sources[index][0]+': '+outcome.reason.message)});
+  files.sort((a,b)=>a.name.localeCompare(b.name));render();
+  if(errors.length){const note=document.createElement('p');note.className='muted';note.textContent=errors.join(' | ');count.after(note)}
+});
+})();</script></body><!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-DBCCEP7TWW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+
   gtag('config', 'G-DBCCEP7TWW');
 </script>
 </html>
